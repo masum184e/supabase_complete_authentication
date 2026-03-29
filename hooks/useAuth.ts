@@ -28,10 +28,15 @@ const useAuth = () => {
         return await supabase.auth.signInWithPassword({ email, password })
     }
 
+    // Signout
+    const signOut = async () => {
+        await supabase.auth.signOut();
+    };
     return {
         signUp,
         signInWithGoogle,
-        signIn
+        signIn,
+        signOut
     };
 }
 
