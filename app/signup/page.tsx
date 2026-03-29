@@ -27,6 +27,9 @@ const page = () => {
           </p>
         </CardContent>
 
+        <CardFooter className="flex-col gap-2">
+          <GoogleAuth />
+        </CardFooter>
       </Card>
     </div>
   );

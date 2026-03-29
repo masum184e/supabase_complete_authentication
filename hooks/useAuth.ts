@@ -2,6 +2,8 @@ import { createSupabaseBrowserClient } from "@/lib/supabse/client";
 
 const useAuth = () => {
     const supabase = createSupabaseBrowserClient();
+
+    // Signup
     const signUp = async (name: string, email: string, password: string) => {
         return await supabase.auth.signUp({
             email, password, options: {
@@ -11,8 +13,19 @@ const useAuth = () => {
         })
     }
 
+    // Google login
+    const signInWithGoogle = async () => {
+        return await supabase.auth.signInWithOAuth({
+            provider: 'google',
+            options: {
+                redirectTo: `${window.location.origin}/auth/callback?next=/profile`,
+            },
+        })
+    }
+
     return {
         signUp,
+        signInWithGoogle
     };
 }
 
