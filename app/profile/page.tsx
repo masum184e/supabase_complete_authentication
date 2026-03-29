@@ -34,7 +34,7 @@ export default function ProfilePage() {
 
   // Server Component
 /*
-  const supabase = createSupabaseServerClient();
+  const supabase = supabaseServer();
 
   // 1. Get session on the server
   const {

@@ -1,4 +1,4 @@
-import { createSupabaseServerClient } from "@/lib/supabse/server";
+import { supabaseServer } from "@/lib/supabse/server";
 import { NextResponse } from "next/server";
 
 export async function GET(request: Request) {
@@ -11,7 +11,7 @@ export async function GET(request: Request) {
     const next = searchParams.get("next") ?? "/";
 
     if (code) {
-        const supabase = await createSupabaseServerClient();
+        const supabase = await supabaseServer();
 
         // 3. Exchange the code for a session
         // This automatically set the cookies in the browser

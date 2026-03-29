@@ -1,9 +1,9 @@
-import { createSupabaseBrowserClient } from "@/lib/supabse/client";
+import { supabaseClient } from "@/lib/supabse/client";
 import { User } from "@supabase/supabase-js";
 import { useEffect, useState } from "react";
 
 const useAuth = () => {
-    const supabase = createSupabaseBrowserClient();
+    const supabase = supabaseClient();
     const [user, setUser] = useState<User | null>(null);
 
     // Signup
