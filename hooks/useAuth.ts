@@ -1,7 +1,10 @@
 import { createSupabaseBrowserClient } from "@/lib/supabse/client";
+import { User } from "@supabase/supabase-js";
+import { useEffect, useState } from "react";
 
 const useAuth = () => {
     const supabase = createSupabaseBrowserClient();
+    const [user, setUser] = useState<User | null>(null);
 
     // Signup
     const signUp = async (name: string, email: string, password: string) => {
@@ -30,13 +33,34 @@ const useAuth = () => {
 
     // Signout
     const signOut = async () => {
-        await supabase.auth.signOut();
+        return await supabase.auth.signOut();
     };
+
+    useEffect(() => {
+        // Get current session on mount
+        supabase.auth.getSession()
+            .then(({ data }) => {
+                setUser(data.session?.user ?? null);
+            })
+            .catch((err) => {
+                console.error('Failed to get session:', err);
+            });
+
+        // Listen for auth state changes
+        const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+            setUser(session?.user ?? null);
+        });
+
+        // Clean up listener on unmount
+        return () => listener.subscription.unsubscribe();
+    }, []);
+
     return {
         signUp,
         signInWithGoogle,
         signIn,
-        signOut
+        signOut,
+        user
     };
 }
 
