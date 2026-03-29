@@ -40,10 +40,16 @@ export async function updateSession(request: NextRequest) {
   const user = data?.claims
 
   const privatePaths = ['/profile'];
+  const authPaths = ['/signin', '/signup'];
 
   if (!user && privatePaths.includes(request.nextUrl.pathname)) {
     const url = request.nextUrl.clone();
     url.pathname = '/signin';
+    return NextResponse.redirect(url);
+  }
+  if (user && authPaths.includes(request.nextUrl.pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = '/profile';
     return NextResponse.redirect(url);
   }
 
