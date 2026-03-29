@@ -23,9 +23,15 @@ const useAuth = () => {
         })
     }
 
+    // Signin
+    const signIn = async (email: string, password: string) => {
+        return await supabase.auth.signInWithPassword({ email, password })
+    }
+
     return {
         signUp,
-        signInWithGoogle
+        signInWithGoogle,
+        signIn
     };
 }
 
